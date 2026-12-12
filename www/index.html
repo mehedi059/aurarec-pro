@@ -29,19 +29,19 @@
     .tab-content.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    .timer-box { text-align: center; margin: 18px 0; }
+    .timer-box { text-align: center; margin: 16px 0; }
     .timer { font-size: 3.2rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 2px; color: var(--text); }
     .status-text { color: var(--muted); font-size: 0.88rem; margin-top: 5px; }
     .status-text.recording { color: var(--accent); font-weight: 600; }
 
-    .visualizer-container { background: var(--card); border: 1px solid var(--border); border-radius: 16px; height: 130px; margin: 16px 0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .visualizer-container { background: var(--card); border: 1px solid var(--border); border-radius: 16px; height: 125px; margin: 14px 0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
     canvas { width: 100%; height: 100%; }
 
-    .quick-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
-    .pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 7px 12px; border-radius: 20px; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; cursor: pointer; transition: 0.2s; }
+    .quick-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 7px 12px; border-radius: 20px; font-size: 0.78rem; display: flex; align-items: center; gap: 5px; cursor: pointer; transition: 0.2s; }
     .pill.active { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); font-weight: 600; }
 
-    .controls { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 15px; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 12px; }
     .btn-circle { border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
     .btn-circle:active { transform: scale(0.92); }
     .btn-record { width: 74px; height: 74px; background: var(--accent); color: white; box-shadow: 0 0 25px rgba(244, 63, 94, 0.4); }
@@ -52,8 +52,7 @@
     .card-title { font-size: 0.98rem; font-weight: 600; margin-bottom: 12px; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 6px; }
-    select, input[type="text"], input[type="range"] { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px; border-radius: 10px; font-size: 0.92rem; outline: none; }
-    input[type="range"] { padding: 0; accent-color: var(--success); }
+    select, input[type="text"] { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px; border-radius: 10px; font-size: 0.92rem; outline: none; }
     .btn-action { width: 100%; background: var(--primary); color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; margin-top: 6px; }
     .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
 
@@ -108,7 +107,7 @@
 
       <div class="quick-pills">
         <div class="pill active" id="pillNoise" onclick="toggleQuickNoise()">
-          <span id="pillNoiseText">🛡️ Pro Voice Isolation: চালু</span>
+          <span id="pillNoiseText">🛡️ Hard Voice Cut: চালু</span>
         </div>
         <div class="pill" onclick="navigateTab('settings')">
           <span id="pillFolder">📁 Music/AuraRec</span>
@@ -133,14 +132,14 @@
       <div id="recordingsList"></div>
     </div>
 
-    <!-- TAB 3: SETTINGS & PRO VOICE ISOLATION -->
+    <!-- TAB 3: SETTINGS & HARD NEAR-FIELD ISOLATION -->
     <div id="tab-settings" class="tab-content">
       <div class="card">
-        <div class="card-title" data-i18n="noiseTitle">🔇 প্রো ভয়েস আইসোলেশন ও নয়েজ ক্যান্সেলেশন</div>
+        <div class="card-title" data-i18n="noiseTitle">🔇 হার্ড ভয়েস আইসোলেশন (Hard Mute Gate)</div>
         <div class="switch-row">
           <div style="padding-right:10px;">
-            <div style="font-weight:600; font-size:0.92rem;" data-i18n="proIsoLabel">Near-Field Voice Focus (কাছের কণ্ঠস্বর ফোকাস)</div>
-            <div style="font-size:0.76rem; color:var(--muted);" data-i18n="proIsoDesc">শুধু মাইকের কাছের স্পিকারের কথা রাখবে; দূরের মানুষ, বাচ্চাদের শব্দ ও ফ্যানের নয়েজ কেটে দেবে</div>
+            <div style="font-weight:600; font-size:0.92rem;" data-i18n="proIsoLabel">Hard Near-Field Voice Isolation</div>
+            <div style="font-size:0.76rem; color:var(--muted);" data-i18n="proIsoDesc">মুখের কাছের কণ্ঠ না থাকলে টিভি, বাচ্চাদের শব্দ ও দূরের আওয়াজ ০% করে দেবে</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="offlineNoiseCheck" checked onchange="saveSettings()">
@@ -149,11 +148,11 @@
         </div>
 
         <div class="form-group" style="margin-top:12px;">
-          <label data-i18n="gateSensLabel">ব্যাকগ্রাউন্ড ভয়েস কাট-অফ লেভেল (Noise Gate Threshold):</label>
+          <label data-i18n="gateSensLabel">ভয়েস কাট-অফ লেভেল (Strictness Level):</label>
           <select id="gateLevelSelect" onchange="saveSettings()">
-            <option value="0.015" data-i18n="gateLow">হালকা (শুধু ফ্যান ও বাতাসের শব্দ কাটবে)</option>
-            <option value="0.032" selected data-i18n="gateMed">মাঝারি / স্ট্যান্ডার্ড (আশেপাশের হালকা কথা ও নয়েজ কাটবে)</option>
-            <option value="0.055" data-i18n="gateHigh">সর্বোচ্চ / Strict (শুধু একদম মুখের কাছের জোরালো কণ্ঠ রাখবে, বাচ্চা ও দূরের শব্দ ব্লক করবে)</option>
+            <option value="0.035" data-i18n="gateLow">হালকা (TV ও হালকা নয়েজ কাটবে)</option>
+            <option value="0.075" data-i18n="gateMed">মাঝারি (আশেপাশের কথা ও বাচ্চাদের শব্দ কাটবে)</option>
+            <option value="0.13" selected data-i18n="gateHigh">Ultra Strict / Hard Mute (শুধু একদম মুখের কাছের জোরালো কণ্ঠ রাখবে, বাকি সব ০% মিউট)</option>
           </select>
         </div>
 
@@ -219,9 +218,9 @@
       <div class="card" style="text-align:center; padding:24px 16px;">
         <div style="font-size:3rem; margin-bottom:8px;">🎙️</div>
         <h2 style="font-size:1.4rem; margin-bottom:4px;">AuraRec Pro</h2>
-        <p style="color:var(--primary); font-size:0.85rem; font-weight:600; margin-bottom:14px;">Version 2.0 • Android 16 Edition</p>
+        <p style="color:var(--primary); font-size:0.85rem; font-weight:600; margin-bottom:14px;">Version 3.0 • Android 16 Edition</p>
         <p style="color:var(--muted); font-size:0.86rem; line-height:1.5; margin-bottom:18px;" data-i18n="aboutDesc">
-          একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। Near-Field ভয়েস আইসোলেশন, কাস্টম স্যাম্পল রেট এবং ফোল্ডার সিলেকশন প্রযুক্তিতে তৈরি।
+          একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। Hard Near-Field Voice Isolation, কাস্টম স্যাম্পল রেট এবং ফোল্ডার সিলেকশন প্রযুক্তিতে তৈরি।
         </p>
         
         <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:left;">
@@ -255,21 +254,20 @@
   </nav>
 
   <script>
-    // Bilingual Dictionary (Bangla & English)
     const i18n = {
       bn: {
         readyStatus: "রেকর্ডিং শুরু করতে বাটনে চাপ দিন",
-        recordingStatus: "● রেকর্ডিং চলছে...",
+        recordingStatus: "● রেকর্ডিং চলছে (Hard Mute Active)...",
         pausedStatus: "⏸️ রেকর্ডিং পজ করা আছে",
         savedRecs: "সংরক্ষিত রেকর্ডিংসমূহ",
         noRecs: "এখনো কোনো রেকর্ডিং নেই",
-        noiseTitle: "🔇 প্রো ভয়েস আইসোলেশন ও নয়েজ ক্যান্সেলেশন",
-        proIsoLabel: "Near-Field Voice Focus (কাছের কণ্ঠস্বর ফোকাস)",
-        proIsoDesc: "শুধু মাইকের কাছের স্পিকারের কথা রাখবে; দূরের মানুষ, বাচ্চাদের শব্দ ও ফ্যানের নয়েজ কেটে দেবে",
-        gateSensLabel: "ব্যাকগ্রাউন্ড ভয়েস কাট-অফ লেভেল (Noise Gate):",
-        gateLow: "হালকা (শুধু ফ্যান ও বাতাসের শব্দ কাটবে)",
-        gateMed: "মাঝারি (আশেপাশের হালকা কথা ও নয়েজ কাটবে)",
-        gateHigh: "সর্বোচ্চ / Strict (শুধু মুখের কাছের জোরালো কণ্ঠ রাখবে, বাচ্চা ও দূরের শব্দ ব্লক করবে)",
+        noiseTitle: "🔇 হার্ড ভয়েস আইসোলেশন (Hard Mute Gate)",
+        proIsoLabel: "Hard Near-Field Voice Isolation",
+        proIsoDesc: "মুখের কাছের কণ্ঠ না থাকলে টিভি, বাচ্চাদের শব্দ ও দূরের আওয়াজ ০% করে দেবে",
+        gateSensLabel: "ভয়েস কাট-অফ লেভেল (Strictness Level):",
+        gateLow: "হালকা (TV ও হালকা নয়েজ কাটবে)",
+        gateMed: "মাঝারি (আশেপাশের কথা ও বাচ্চাদের শব্দ কাটবে)",
+        gateHigh: "Ultra Strict / Hard Mute (শুধু মুখের কাছের জোরালো কণ্ঠ রাখবে, বাকি সব ০% মিউট)",
         onlineCleanerTitle: "🌐 অনলাইন ডিপ-নয়েজ ক্লিনার (অপশনাল)",
         onlineCleanerDesc: "রেকর্ডিং শেষে ইন্টারনেট ব্যবহার করে এআই দিয়ে আরও নিখুঁত ক্লিন করতে পারেন:",
         onlineCleanerBtn: "অনলাইন AI নয়েজ রিমুভার চালু করুন",
@@ -282,29 +280,29 @@
         formatLabel: "অডিও ফরম্যাট (Audio Format):",
         sampleRateLabel: "স্যাম্পল রেট / হার্টজ (Sample Rate - Hz):",
         channelLabel: "অডিও আউটপুট চ্যানেল (Audio Output):",
-        aboutDesc: "একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। Near-Field ভয়েস আইসোলেশন, কাস্টম স্যাম্পল রেট এবং ফোল্ডার সিলেকশন প্রযুক্তিতে তৈরি।",
+        aboutDesc: "একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। Hard Near-Field Voice Isolation, কাস্টম স্যাম্পল রেট এবং ফোল্ডার সিলেকশন প্রযুক্তিতে তৈরি।",
         devHeader: "ডেভেলপার পরিচিতি (Developer Info)",
         navRecord: "রেকর্ডার",
         navFiles: "রেকর্ডিংস",
         navSettings: "সেটিংস",
         navAbout: "About",
-        pillOn: "🛡️ ভয়েস আইসোলেশন: চালু",
-        pillOff: "🔇 ভয়েস আইসোলেশন: বন্ধ",
+        pillOn: "🛡️ Hard Voice Cut: চালু",
+        pillOff: "🔇 Hard Voice Cut: বন্ধ",
         backToast: "অ্যাপ থেকে বের হতে আবার ব্যাক চাপুন"
       },
       en: {
         readyStatus: "Tap the button to start recording",
-        recordingStatus: "● Recording in progress...",
+        recordingStatus: "● Recording (Hard Mute Active)...",
         pausedStatus: "⏸️ Recording Paused",
         savedRecs: "Saved Recordings",
         noRecs: "No recordings yet",
-        noiseTitle: "🔇 Pro Voice Isolation & Noise Cancellation",
-        proIsoLabel: "Near-Field Voice Focus",
-        proIsoDesc: "Keeps only the closest loud speaker; cancels background voices, kids crying, and fan noise",
-        gateSensLabel: "Background Voice Cut-off Level (Noise Gate):",
-        gateLow: "Light (Cuts fan & wind rumble only)",
-        gateMed: "Medium (Cuts ambient chatter & background noise)",
-        gateHigh: "Strict / Maximum (Keeps only close loud voice, blocks kids & distant speech)",
+        noiseTitle: "🔇 Hard Voice Isolation (Hard Mute Gate)",
+        proIsoLabel: "Hard Near-Field Voice Isolation",
+        proIsoDesc: "Drops TV, kids crying, and distant speech to 0% when close voice stops",
+        gateSensLabel: "Voice Cut-off Level (Strictness Level):",
+        gateLow: "Light (Cuts TV & light noise)",
+        gateMed: "Medium (Cuts background chatter & kids)",
+        gateHigh: "Ultra Strict / Hard Mute (Only close loud voice passes, rest 0% muted)",
         onlineCleanerTitle: "🌐 Online Deep-Noise Cleaner (Optional)",
         onlineCleanerDesc: "Use internet AI tools to polish heavy noise after recording:",
         onlineCleanerBtn: "Open Online AI Noise Remover",
@@ -317,14 +315,14 @@
         formatLabel: "Audio Format:",
         sampleRateLabel: "Sample Rate (Hz):",
         channelLabel: "Audio Output Channel:",
-        aboutDesc: "A completely offline, secure, and high-performance audio recorder app built with Near-Field Voice Isolation, custom sample rates, and folder selection.",
+        aboutDesc: "A completely offline, secure, and high-performance audio recorder app built with Hard Near-Field Voice Isolation, custom sample rates, and folder selection.",
         devHeader: "Developer Information",
         navRecord: "Recorder",
         navFiles: "Recordings",
         navSettings: "Settings",
         navAbout: "About",
-        pillOn: "🛡️ Voice Isolation: ON",
-        pillOff: "🔇 Voice Isolation: OFF",
+        pillOn: "🛡️ Hard Voice Cut: ON",
+        pillOff: "🔇 Hard Voice Cut: OFF",
         backToast: "Press back again to exit app"
       }
     };
@@ -340,7 +338,7 @@
       sampleRate: 48000,
       channels: 1,
       offlineNoise: true,
-      gateThreshold: 0.032
+      gateThreshold: 0.13
     };
 
     let recordings = JSON.parse(localStorage.getItem('aurarec_files')) || [];
@@ -351,7 +349,6 @@
     let timerInterval, startTime, elapsedPause = 0;
     let animationId;
 
-    // Android Hardware Back Button Handling (Browser History + Capacitor Listener)
     function setupBackNavigation() {
       history.replaceState({ tab: 'record' }, '');
 
@@ -430,7 +427,7 @@
       document.getElementById('sampleRateSelect').value = settings.sampleRate;
       document.getElementById('channelSelect').value = settings.channels;
       document.getElementById('offlineNoiseCheck').checked = settings.offlineNoise;
-      document.getElementById('gateLevelSelect').value = settings.gateThreshold || 0.032;
+      document.getElementById('gateLevelSelect').value = settings.gateThreshold || 0.13;
       applyLanguage();
       drawIdleWave();
       setupBackNavigation();
@@ -498,7 +495,7 @@
       }
     }
 
-    // Advanced Near-Field Voice Isolation & Noise Cancellation Engine
+    // Hard Near-Field Voice Isolation Engine (Zero-Floor Hard Mute Gate)
     async function toggleRecord() {
       const dict = i18n[settings.lang];
       if (!isRecording) {
@@ -507,9 +504,9 @@
             audio: {
               channelCount: settings.channels,
               sampleRate: settings.sampleRate,
-              echoCancellation: settings.offlineNoise,
-              noiseSuppression: settings.offlineNoise,
-              autoGainControl: false // Disabled AGC so distant kids/people aren't boosted when main speaker pauses!
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: false
             }
           };
           mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
@@ -519,48 +516,33 @@
           let lastNode = sourceNode;
 
           if (settings.offlineNoise) {
-            // 1. Sub-bass & Wind/Fan Cut (High-pass at 140Hz)
+            // High-pass at 180Hz to strip TV bass, room boom, fan & kids' low-mid cries
             const highPass = audioCtx.createBiquadFilter();
             highPass.type = 'highpass';
-            highPass.frequency.value = 140;
+            highPass.frequency.value = 180;
 
-            // 2. Vocal Presence Clarity Boost (Peaking around 2800Hz)
-            const vocalBoost = audioCtx.createBiquadFilter();
-            vocalBoost.type = 'peaking';
-            vocalBoost.frequency.value = 2800;
-            vocalBoost.Q.value = 1.2;
-            vocalBoost.gain.value = 4.5;
-
-            // 3. High-frequency Hiss & Screech Cut (Low-pass at 6200Hz)
+            // Low-pass at 4200Hz to strip high-pitched TV dialogue & child screams
             const lowPass = audioCtx.createBiquadFilter();
             lowPass.type = 'lowpass';
-            lowPass.frequency.value = 6200;
-
-            // 4. Downward Expander / Compressor to suppress quieter distant voices
-            const compressor = audioCtx.createDynamicsCompressor();
-            compressor.threshold.value = -24;
-            compressor.knee.value = 12;
-            compressor.ratio.value = 6;
-            compressor.attack.value = 0.003;
-            compressor.release.value = 0.15;
+            lowPass.frequency.value = 4200;
 
             lastNode.connect(highPass);
-            highPass.connect(vocalBoost);
-            vocalBoost.connect(lowPass);
-            lowPass.connect(compressor);
-            lastNode = compressor;
+            highPass.connect(lowPass);
+            lastNode = lowPass;
           }
 
           analyserNode = audioCtx.createAnalyser();
           analyserNode.fftSize = 256;
           lastNode.connect(analyserNode);
 
-          processorNode = audioCtx.createScriptProcessor(4096, settings.channels, settings.channels);
+          processorNode = audioCtx.createScriptProcessor(2048, settings.channels, settings.channels);
           recordedBuffers = [];
 
-          // Smooth Envelope Follower Noise Gate (Isolates loudest close speaker, mutes distant kids/chatter)
-          let gateGain = 0.0;
-          const threshold = settings.gateThreshold || 0.032;
+          // Hard Envelope Gate with Hold-time (prevents syllable clipping during close speech)
+          let gateOpen = false;
+          let holdCounter = 0;
+          const holdFrames = 6; // ~85ms hold so natural speech words don't chop mid-word
+          const threshold = settings.gateThreshold || 0.13;
 
           processorNode.onaudioprocess = (e) => {
             if (!isRecording || isPaused) return;
@@ -568,18 +550,31 @@
             const bufferCopy = new Float32Array(channelData.length);
 
             if (settings.offlineNoise) {
-              // Calculate RMS loudness of current frame
+              // Peak + RMS combined loudness check (catches close spoken syllables accurately)
               let sumSquares = 0;
+              let peak = 0;
               for (let i = 0; i < channelData.length; i++) {
+                const absVal = Math.abs(channelData[i]);
+                if (absVal > peak) peak = absVal;
                 sumSquares += channelData[i] * channelData[i];
               }
               const rms = Math.sqrt(sumSquares / channelData.length);
+              const combinedLevel = (rms * 0.65) + (peak * 0.35);
 
-              // If loudness is below close-speaker threshold, smoothly attenuate to near-zero
-              const targetGain = rms >= threshold ? 1.0 : 0.02;
-              for (let i = 0; i < channelData.length; i++) {
-                gateGain += (targetGain - gateGain) * 0.015;
-                bufferCopy[i] = channelData[i] * gateGain;
+              if (combinedLevel >= threshold) {
+                gateOpen = true;
+                holdCounter = holdFrames;
+              } else if (holdCounter > 0) {
+                holdCounter--;
+              } else {
+                gateOpen = false;
+              }
+
+              if (gateOpen) {
+                bufferCopy.set(channelData);
+              } else {
+                // Hard zero-out: TV, kids, and background voices become 0.0 (completely silent)
+                bufferCopy.fill(0);
               }
             } else {
               bufferCopy.set(channelData);
@@ -599,7 +594,7 @@
           document.getElementById('recordIcon').style.borderRadius = '6px';
           document.getElementById('btnPause').disabled = false;
           document.getElementById('btnStop').disabled = false;
-          document.getElementById('statusText').innerText = dict.recordingStatus;
+          document.getElementById('statusText').innerText = settings.offlineNoise ? dict.recordingStatus : (settings.lang === 'bn' ? '● রেকর্ডিং চলছে...' : '● Recording...');
           document.getElementById('statusText').classList.add('recording');
 
           startTimer();
@@ -666,7 +661,7 @@
         folder: activeFolder,
         duration: durationText,
         size: (wavBlob.size / 1024).toFixed(1) + ' KB',
-        meta: `${settings.sampleRate}Hz • ${settings.channels === 1 ? 'Mono' : 'Stereo'} • ${settings.offlineNoise ? 'Voice Focus' : 'Raw'}`,
+        meta: `${settings.sampleRate}Hz • ${settings.channels === 1 ? 'Mono' : 'Stereo'} • ${settings.offlineNoise ? 'Hard Cut' : 'Raw'}`,
         url: audioUrl
       });
       
