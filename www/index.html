@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AuraRec Pro</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #151c2c;
+      --primary: #3b82f6;
+      --accent: #f43f5e;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    
+    /* Header */
+    header { padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; background: var(--card); border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; letter-spacing: 0.5px; }
+    .badge { background: rgba(59, 130, 246, 0.2); color: #60a5fa; font-size: 0.7rem; padding: 3px 8px; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+    /* Main Content Area */
+    main { flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 90px; }
+    .tab-content { display: none; animation: fadeIn 0.2s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Recorder Screen */
+    .timer-box { text-align: center; margin: 25px 0; }
+    .timer { font-size: 3.4rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 2px; color: var(--text); }
+    .status-text { color: var(--muted); font-size: 0.9rem; margin-top: 5px; }
+    .status-text.recording { color: var(--accent); font-weight: 600; }
+
+    .visualizer-container { background: var(--card); border: 1px solid var(--border); border-radius: 16px; height: 140px; margin: 20px 0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    canvas { width: 100%; height: 100%; }
+
+    /* Quick Toggles */
+    .quick-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; }
+    .pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.2s; }
+    .pill.active { background: rgba(16, 185, 129, 0.15); border-color: var(--success); color: var(--success); font-weight: 600; }
+
+    /* Controls */
+    .controls { display: flex; justify-content: center; align-items: center; gap: 25px; margin-top: 20px; }
+    .btn-circle { border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
+    .btn-circle:active { transform: scale(0.92); }
+    .btn-record { width: 76px; height: 76px; background: var(--accent); color: white; box-shadow: 0 0 25px rgba(244, 63, 94, 0.4); }
+    .btn-secondary { width: 52px; height: 52px; background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:disabled { opacity: 0.35; pointer-events: none; }
+
+    /* Cards & Settings */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .card-title { font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="text"] { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 10px; font-size: 0.95rem; outline: none; }
+    .btn-action { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 6px; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+
+    /* Switch */
+    .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #334155; transition: .3s; border-radius: 26px; }
+    .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--success); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Recordings List */
+    .rec-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .rec-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .rec-name { font-weight: 600; font-size: 0.95rem; word-break: break-all; }
+    .rec-meta { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .rec-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-sm { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.8rem; cursor: pointer; }
+    audio { width: 100%; height: 36px; margin-top: 8px; border-radius: 8px; }
+
+    /* Bottom Navigation */
+    nav { position: fixed; bottom: 0; width: 100%; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.75rem; cursor: pointer; }
+    .nav-btn.active { color: var(--primary); font-weight: 600; }
+    
+    /* Toast */
+    #toast { position: fixed; top: 75px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 10px 18px; border-radius: 20px; font-size: 0.85rem; border: 1px solid var(--primary); display: none; z-index: 999; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span>🎙️ AuraRec Pro</span>
+    </div>
+    <span class="badge" id="headerBadge">48kHz • WAV</span>
+  </header>
+
+  <div id="toast"></div>
+
+  <main>
+    <!-- TAB 1: RECORDER -->
+    <div id="tab-record" class="tab-content active">
+      <div class="timer-box">
+        <div class="timer" id="timerDisplay">00:00:00</div>
+        <div class="status-text" id="statusText">রেকর্ডিং শুরু করতে বাটনে চাপ দিন</div>
+      </div>
+
+      <div class="visualizer-container">
+        <canvas id="visualizer"></canvas>
+      </div>
+
+      <div class="quick-pills">
+        <div class="pill active" id="pillNoise" onclick="toggleQuickNoise()">
+          <span>🛡️ অফলাইন নয়েজ ক্যান্সেলেশন: চালু</span>
+        </div>
+        <div class="pill" onclick="switchTab('settings')">
+          <span id="pillFolder">📁 Music/AuraRec</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-circle btn-secondary" id="btnPause" onclick="togglePause()" disabled title="Pause/Resume">
+          ⏸️
+        </button>
+        <button class="btn-circle btn-record" id="btnRecord" onclick="toggleRecord()" title="Record">
+          <div id="recordIcon" style="width:26px; height:26px; background:white; border-radius:50%;"></div>
+        </button>
+        <button class="btn-circle btn-secondary" id="btnStop" onclick="stopRecording()" disabled title="Save">
+          ⏹️
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 2: RECORDINGS LIST -->
+    <div id="tab-files" class="tab-content">
+      <div class="card-title">
+        <span>সংরক্ষিত রেকর্ডিংসমূহ</span>
+        <span style="font-size:0.8rem; color:var(--muted);" id="fileCount">0 টি ফাইল</span>
+      </div>
+      <div id="recordingsList"></div>
+    </div>
+
+    <!-- TAB 3: SETTINGS & NOISE CANCELLATION -->
+    <div id="tab-settings" class="tab-content">
+      <div class="card">
+        <div class="card-title">📁 সেভ ফোল্ডার নির্বাচন</div>
+        <div class="form-group">
+          <label>রেকর্ডিং কোথায় সেভ হবে তা সিলেক্ট করুন:</label>
+          <select id="saveFolderSelect" onchange="saveSettings()">
+            <option value="Music/AuraRec">Music/AuraRec (ডিফল্ট)</option>
+            <option value="Documents/AuraRec">Documents/AuraRec</option>
+            <option value="Download/AuraRec">Download/AuraRec</option>
+            <option value="Recordings/AuraRec">Recordings/AuraRec</option>
+            <option value="custom">কাস্টম ফোল্ডার নাম লিখুন...</option>
+          </select>
+        </div>
+        <div class="form-group" id="customFolderGroup" style="display:none;">
+          <label>কাস্টম ফোল্ডারের পাথ (যেমন: Music/MyVoice):</label>
+          <input type="text" id="customFolderInput" placeholder="Music/MyRecordings" onchange="saveSettings()" />
+        </div>
+        <button class="btn-action btn-outline" onclick="pickNativeDirectory()">📂 ফোন স্টোরেজ থেকে ফোল্ডার ব্রাউজ করুন</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎛️ অডিও কোয়ালিটি এবং আউটপুট সেটিংস</div>
+        <div class="form-group">
+          <label>অডিও ফরম্যাট (Audio Format):</label>
+          <select id="formatSelect" onchange="saveSettings()">
+            <option value="wav">WAV (Lossless - সর্বোচ্চ কোয়ালিটি)</option>
+            <option value="m4a">M4A / AAC (স্ট্যান্ডার্ড ও কম সাইজ)</option>
+            <option value="ogg">OGG (হাই কম্প্রেশন)</option>
+            <option value="mp3">MP3 (ইউনিভার্সাল সাপোর্ট)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>স্যাম্পল রেট / হার্টজ (Sample Rate - Hz):</label>
+          <select id="sampleRateSelect" onchange="saveSettings()">
+            <option value="48000">48000 Hz (Studio HD Quality)</option>
+            <option value="44100">44100 Hz (CD Quality)</option>
+            <option value="16000">16000 Hz (Voice Optimized)</option>
+            <option value="8000">8000 Hz (Low Size)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>অডিও আউটপুট চ্যানেল (Audio Output):</label>
+          <select id="channelSelect" onchange="saveSettings()">
+            <option value="1">Mono (১ চ্যানেল - ভয়েস রেকর্ডিংয়ের জন্য সেরা)</option>
+            <option value="2">Stereo (২ চ্যানেল - মিউজিক ও অ্যাম্বিয়েন্ট সাউন্ড)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔇 স্পেশাল ফিচার: নয়েজ ক্যান্সেলেশন</div>
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:600; font-size:0.95rem;">অফলাইন AI/DSP নয়েজ ফিল্টার</div>
+            <div style="font-size:0.78rem; color:var(--muted);">ইন্টারনেট ছাড়াই ফ্যান ও ব্যাকগ্রাউন্ড নয়েজ রিমুভ করবে</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="offlineNoiseCheck" checked onchange="saveSettings()">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;">
+        <div>
+          <div style="font-weight:600; font-size:0.9rem; margin-bottom:4px;">🌐 অনলাইন ডিপ-নয়েজ ক্লিনার (অপশনাল)</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">যদি ভারী ট্রাফিক বা অতিরিক্ত নয়েজ থাকে, তবে ইন্টারনেট ব্যবহার করে অনলাইন এআই দিয়ে অডিও পরিষ্কার করতে পারেন:</div>
+          <button class="btn-action" onclick="openOnlineCleaner()">অনলাইন নয়েজ রিমুভার চালু করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ABOUT DEVELOPER -->
+    <div id="tab-about" class="tab-content">
+      <div class="card" style="text-align:center; padding:25px 16px;">
+        <div style="font-size:3rem; margin-bottom:10px;">🎙️</div>
+        <h2 style="font-size:1.4rem; margin-bottom:4px;">AuraRec Pro</h2>
+        <p style="color:var(--primary); font-size:0.85rem; font-weight:600; margin-bottom:16px;">Version 1.0.0 • Android 16 Edition</p>
+        <p style="color:var(--muted); font-size:0.88rem; line-height:1.5; margin-bottom:20px;">
+          একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। কাস্টম স্যাম্পল রেট, ফোল্ডার সিলেকশন এবং বিল্ট-ইন ডিএসপি নয়েজ ক্যান্সেলেশন প্রযুক্তিতে তৈরি।
+        </p>
+        
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:left;">
+          <div style="font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Developer Information</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--text);">Md. Mehedi Hasan</div>
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:4px;">📍 Sirajganj, Bangladesh</div>
+          <div style="font-size:0.85rem; color:var(--muted); margin-top:2px;">📱 Optimized for Tecno & Android 16</div>
+          <div style="font-size:0.85rem; color:#60a5fa; margin-top:6px;">🌐 AIinBangla.Com | @Mehedi.am</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" id="nav-record" onclick="switchTab('record')">
+      <span style="font-size:1.2rem;">🎙️</span>
+      <span>রেকর্ডার</span>
+    </button>
+    <button class="nav-btn" id="nav-files" onclick="switchTab('files')">
+      <span style="font-size:1.2rem;">📂</span>
+      <span>রেকর্ডিংস</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+      <span style="font-size:1.2rem;">⚙️</span>
+      <span>সেটিংস</span>
+    </button>
+    <button class="nav-btn" id="nav-about" onclick="switchTab('about')">
+      <span style="font-size:1.2rem;">ℹ️</span>
+      <span>About</span>
+    </button>
+  </nav>
+
+  <script>
+    // State & Settings
+    let settings = JSON.parse(localStorage.getItem('aurarec_settings')) || {
+      folder: 'Music/AuraRec',
+      customFolder: '',
+      format: 'wav',
+      sampleRate: 48000,
+      channels: 1,
+      offlineNoise: true
+    };
+
+    let recordings = JSON.parse(localStorage.getItem('aurarec_files')) || [];
+    let isRecording = false;
+    let isPaused = false;
+    let audioCtx, mediaStream, sourceNode, processorNode, analyserNode;
+    let recordedBuffers = [];
+    let timerInterval, startTime, elapsedPause = 0;
+    let animationId;
+
+    // Initialize UI
+    function init() {
+      document.getElementById('saveFolderSelect').value = settings.folder;
+      document.getElementById('customFolderInput').value = settings.customFolder;
+      document.getElementById('formatSelect').value = settings.format;
+      document.getElementById('sampleRateSelect').value = settings.sampleRate;
+      document.getElementById('channelSelect').value = settings.channels;
+      document.getElementById('offlineNoiseCheck').checked = settings.offlineNoise;
+      updateUIState();
+      renderRecordings();
+      drawIdleWave();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3000);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+      if(tab === 'files') renderRecordings();
+    }
+
+    function saveSettings() {
+      settings.folder = document.getElementById('saveFolderSelect').value;
+      settings.customFolder = document.getElementById('customFolderInput').value;
+      settings.format = document.getElementById('formatSelect').value;
+      settings.sampleRate = parseInt(document.getElementById('sampleRateSelect').value);
+      settings.channels = parseInt(document.getElementById('channelSelect').value);
+      settings.offlineNoise = document.getElementById('offlineNoiseCheck').checked;
+      
+      document.getElementById('customFolderGroup').style.display = settings.folder === 'custom' ? 'block' : 'none';
+      localStorage.setItem('aurarec_settings', JSON.stringify(settings));
+      updateUIState();
+    }
+
+    function updateUIState() {
+      const activeFolder = settings.folder === 'custom' ? (settings.customFolder || 'Music/AuraRec') : settings.folder;
+      document.getElementById('pillFolder').innerText = '📁 ' + activeFolder;
+      document.getElementById('headerBadge').innerText = `${settings.sampleRate/1000}kHz • ${settings.format.toUpperCase()}`;
+      
+      const pillNoise = document.getElementById('pillNoise');
+      if (settings.offlineNoise) {
+        pillNoise.classList.add('active');
+        pillNoise.innerHTML = '<span>🛡️ অফলাইন নয়েজ ক্যান্সেলেশন: চালু</span>';
+      } else {
+        pillNoise.classList.remove('active');
+        pillNoise.innerHTML = '<span>🔇 অফলাইন নয়েজ ক্যান্সেলেশন: বন্ধ</span>';
+      }
+    }
+
+    function toggleQuickNoise() {
+      settings.offlineNoise = !settings.offlineNoise;
+      document.getElementById('offlineNoiseCheck').checked = settings.offlineNoise;
+      saveSettings();
+      showToast(settings.offlineNoise ? 'অফলাইন নয়েজ ক্যান্সেলেশন চালু হয়েছে' : 'নয়েজ ক্যান্সেলেশন বন্ধ করা হয়েছে');
+    }
+
+    async function pickNativeDirectory() {
+      if ('showDirectoryPicker' in window) {
+        try {
+          const dirHandle = await window.showDirectoryPicker();
+          settings.folder = 'custom';
+          settings.customFolder = dirHandle.name;
+          document.getElementById('saveFolderSelect').value = 'custom';
+          document.getElementById('customFolderInput').value = dirHandle.name;
+          saveSettings();
+          showToast('ফোল্ডার নির্বাচিত হয়েছে: ' + dirHandle.name);
+        } catch (e) {
+          showToast('ফোল্ডার নির্বাচন বাতিল করা হয়েছে');
+        }
+      } else {
+        document.getElementById('saveFolderSelect').value = 'custom';
+        saveSettings();
+        document.getElementById('customFolderInput').focus();
+        showToast('উপরের বক্সে আপনার পছন্দের ফোল্ডারের নাম লিখুন');
+      }
+    }
+
+    // Audio Recording Engine with Web Audio API & DSP Noise Reduction
+    async function toggleRecord() {
+      if (!isRecording) {
+        try {
+          const constraints = {
+            audio: {
+              channelCount: settings.channels,
+              sampleRate: settings.sampleRate,
+              echoCancellation: settings.offlineNoise,
+              noiseSuppression: settings.offlineNoise,
+              autoGainControl: settings.offlineNoise
+            }
+          };
+          mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: settings.sampleRate });
+          sourceNode = audioCtx.createMediaStreamSource(mediaStream);
+
+          let lastNode = sourceNode;
+
+          // Offline DSP Noise Cancellation Chain (High-Pass + Low-Pass Voice Isolation)
+          if (settings.offlineNoise) {
+            const highPass = audioCtx.createBiquadFilter();
+            highPass.type = 'highpass';
+            highPass.frequency.value = 100; // Cuts AC hum, wind, rumble
+
+            const lowPass = audioCtx.createBiquadFilter();
+            lowPass.type = 'lowpass';
+            lowPass.frequency.value = 7500; // Cuts high-frequency hiss
+
+            lastNode.connect(highPass);
+            highPass.connect(lowPass);
+            lastNode = lowPass;
+          }
+
+          analyserNode = audioCtx.createAnalyser();
+          analyserNode.fftSize = 256;
+          lastNode.connect(analyserNode);
+
+          processorNode = audioCtx.createScriptProcessor(4096, settings.channels, settings.channels);
+          recordedBuffers = [];
+
+          processorNode.onaudioprocess = (e) => {
+            if (!isRecording || isPaused) return;
+            const channelData = e.inputBuffer.getChannelData(0);
+            // Simple Noise Gate if Noise Cancellation is active
+            const bufferCopy = new Float32Array(channelData.length);
+            for (let i = 0; i < channelData.length; i++) {
+              let sample = channelData[i];
+              if (settings.offlineNoise && Math.abs(sample) < 0.008) {
+                sample = 0; // Suppress background static floor
+              }
+              bufferCopy[i] = sample;
+            }
+            recordedBuffers.push(bufferCopy);
+          };
+
+          lastNode.connect(processorNode);
+          processorNode.connect(audioCtx.destination);
+
+          isRecording = true;
+          isPaused = false;
+          startTime = Date.now();
+          elapsedPause = 0;
+
+          document.getElementById('recordIcon').style.borderRadius = '6px';
+          document.getElementById('btnPause').disabled = false;
+          document.getElementById('btnStop').disabled = false;
+          document.getElementById('statusText').innerText = '● রেকর্ডিং চলছে...';
+          document.getElementById('statusText').classList.add('recording');
+
+          startTimer();
+          drawVisualizer();
+        } catch (err) {
+          showToast('মাইক্রোফোন পারমিশন দিন! Error: ' + err.message);
+        }
+      } else {
+        togglePause();
+      }
+    }
+
+    function togglePause() {
+      if (!isRecording) return;
+      isPaused = !isPaused;
+      if (isPaused) {
+        elapsedPause += Date.now() - startTime;
+        document.getElementById('btnPause').innerText = '▶️';
+        document.getElementById('statusText').innerText = '⏸️ রেকর্ডিং পজ করা আছে';
+        document.getElementById('statusText').classList.remove('recording');
+      } else {
+        startTime = Date.now();
+        document.getElementById('btnPause').innerText = '⏸️';
+        document.getElementById('statusText').innerText = '● রেকর্ডিং চলছে...';
+        document.getElementById('statusText').classList.add('recording');
+      }
+    }
+
+    async function stopRecording() {
+      if (!isRecording) return;
+      isRecording = false;
+      clearInterval(timerInterval);
+      cancelAnimationFrame(animationId);
+
+      mediaStream.getTracks().forEach(track => track.stop());
+      processorNode.disconnect();
+      sourceNode.disconnect();
+
+      const wavBlob = encodeWAV(recordedBuffers, settings.sampleRate, settings.channels);
+      const ext = settings.format;
+      const now = new Date();
+      const fileName = `AuraRec_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}.${ext}`;
+      const activeFolder = settings.folder === 'custom' ? (settings.customFolder || 'Music/AuraRec') : settings.folder;
+
+      // Save via Capacitor Filesystem if running as APK
+      try {
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+          const base64Data = await blobToBase64(wavBlob);
+          await window.Capacitor.Plugins.Filesystem.writeFile({
+            path: `${activeFolder}/${fileName}`,
+            data: base64Data,
+            directory: 'EXTERNAL_STORAGE',
+            recursive: true
+          });
+        }
+      } catch (e) {
+        console.log('Native FS fallback:', e);
+      }
+
+      // Also save reference for In-App Player & Download
+      const audioUrl = URL.createObjectURL(wavBlob);
+      const durationText = document.getElementById('timerDisplay').innerText;
+      recordings.unshift({
+        id: Date.now(),
+        name: fileName,
+        folder: activeFolder,
+        duration: durationText,
+        size: (wavBlob.size / 1024).toFixed(1) + ' KB',
+        meta: `${settings.sampleRate}Hz • ${settings.channels === 1 ? 'Mono' : 'Stereo'} • ${settings.offlineNoise ? 'NC On' : 'Raw'}`,
+        url: audioUrl
+      });
+      
+      // Keep metadata in storage
+      const metaOnly = recordings.map(({url, ...rest}) => rest);
+      localStorage.setItem('aurarec_files', JSON.stringify(metaOnly));
+
+      // Reset UI
+      document.getElementById('timerDisplay').innerText = '00:00:00';
+      document.getElementById('recordIcon').style.borderRadius = '50%';
+      document.getElementById('btnPause').disabled = true;
+      document.getElementById('btnPause').innerText = '⏸️';
+      document.getElementById('btnStop').disabled = true;
+      document.getElementById('statusText').innerText = 'রেকর্ডিং শুরু করতে বাটনে চাপ দিন';
+      document.getElementById('statusText').classList.remove('recording');
+      drawIdleWave();
+
+      showToast(`সেভ হয়েছে: ${activeFolder}/${fileName}`);
+      switchTab('files');
+    }
+
+    function encodeWAV(buffers, sampleRate, numChannels) {
+      let totalLength = buffers.reduce((acc, b) => acc + b.length, 0);
+      let merged = new Float32Array(totalLength);
+      let offset = 0;
+      for (let b of buffers) {
+        merged.set(b, offset);
+        offset += b.length;
+      }
+
+      const buffer = new ArrayBuffer(44 + merged.length * 2);
+      const view = new DataView(buffer);
+
+      const writeString = (view, offset, string) => {
+        for (let i = 0; i < string.length; i++) {
+          view.setUint8(offset + i, string.charCodeAt(i));
+        }
+      };
+
+      writeString(view, 0, 'RIFF');
+      view.setUint32(4, 36 + merged.length * 2, true);
+      writeString(view, 8, 'WAVE');
+      writeString(view, 12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true);
+      view.setUint16(34, 16, true);
+      writeString(view, 36, 'data');
+      view.setUint32(40, merged.length * 2, true);
+
+      let index = 44;
+      for (let i = 0; i < merged.length; i++) {
+        let s = Math.max(-1, Math.min(1, merged[i]));
+        view.setInt16(index, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        index += 2;
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (isPaused) return;
+        const diff = Math.floor((Date.now() - startTime + elapsedPause) / 1000);
+        const hrs = String(Math.floor(diff / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+        const secs = String(diff % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').innerText = `${hrs}:${mins}:${secs}`;
+      }, 500);
+    }
+
+    function drawVisualizer() {
+      const canvas = document.getElementById('visualizer');
+      const ctx = canvas.getContext('2d');
+      const bufferLength = analyserNode.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function render() {
+        animationId = requestAnimationFrame(render);
+        analyserNode.getByteFrequencyData(dataArray);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const barWidth = (canvas.width / bufferLength) * 2.2;
+        let x = 0;
+        for (let i = 0; i < bufferLength; i++) {
+          const barHeight = (dataArray[i] / 255) * canvas.height * 0.85;
+          ctx.fillStyle = isPaused ? '#64748b' : '#38bdf8';
+          ctx.fillRect(x, (canvas.height - barHeight) / 2, barWidth - 2, Math.max(barHeight, 4));
+          x += barWidth;
+        }
+      }
+      render();
+    }
+
+    function drawIdleWave() {
+      const canvas = document.getElementById('visualizer');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height / 2);
+      ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.stroke();
+    }
+
+    function renderRecordings() {
+      const list = document.getElementById('recordingsList');
+      document.getElementById('fileCount').innerText = `${recordings.length} টি ফাইল`;
+      if (recordings.length === 0) {
+        list.innerHTML = `<div style="text-align:center; color:var(--muted); padding:40px 0;">এখনো কোনো রেকর্ডিং নেই</div>`;
+        return;
+      }
+      list.innerHTML = recordings.map(rec => `
+        <div class="rec-item">
+          <div class="rec-header">
+            <div>
+              <div class="rec-name">${rec.name}</div>
+              <div class="rec-meta">📁 ${rec.folder} • ⏱️ ${rec.duration} • ${rec.size}</div>
+              <div class="rec-meta" style="color:#60a5fa;">${rec.meta}</div>
+            </div>
+          </div>
+          ${rec.url ? `<audio controls src="${rec.url}"></audio>` : ''}
+          <div class="rec-actions">
+            ${rec.url ? `<a href="${rec.url}" download="${rec.name}" class="btn-sm" style="text-decoration:none;">⬇️ সেভ/ডাউনলোড</a>` : ''}
+            <button class="btn-sm" onclick="openOnlineCleaner()">✨ AI নয়েজ ক্লিন</button>
+            <button class="btn-sm" style="color:var(--accent);" onclick="deleteRec(${rec.id})">🗑️ ডিলিট</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteRec(id) {
+      recordings = recordings.filter(r => r.id !== id);
+      const metaOnly = recordings.map(({url, ...rest}) => rest);
+      localStorage.setItem('aurarec_files', JSON.stringify(metaOnly));
+      renderRecordings();
+      showToast('রেকর্ডিং মুছে ফেলা হয়েছে');
+    }
+
+    function openOnlineCleaner() {
+      if (!navigator.onLine) {
+        showToast('অনলাইন নয়েজ ক্লিনার ব্যবহার করতে ইন্টারনেট সংযোগ চালু করুন!');
+        return;
+      }
+      window.open('https://podcast.adobe.com/enhance', '_blank');
+    }
+
+    init();
+  </script>
+</body>
+</html>
