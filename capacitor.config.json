@@ -1,0 +1,9 @@
+{
+  "appId": "com.mehedi.aurarec",
+  "appName": "AuraRec Pro",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
