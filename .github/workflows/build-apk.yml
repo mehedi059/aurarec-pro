@@ -30,19 +30,26 @@ jobs:
       - name: Add Android Platform
         run: npx cap add android
 
-      - name: Configure Android Permissions & Android 16 Support
+      - name: Configure Android Permissions & Adaptive Icons
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" \/>/g' $MANIFEST
           
-          # Generate App Icon from SVG using ImageMagick
+          # Install rsvg-convert to render SVG icon
           sudo apt-get update && sudo apt-get install -y librsvg2-bin
-          rsvg-convert -w 512 -h 512 www/icon.svg -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          rsvg-convert -w 512 -h 512 www/icon.svg -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-          rsvg-convert -w 192 -h 192 www/icon.svg -o android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-          rsvg-convert -w 144 -h 144 www/icon.svg -o android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-          rsvg-convert -w 96 -h 96 www/icon.svg -o android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-          rsvg-convert -w 72 -h 72 www/icon.svg -o android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          
+          # Remove Android Adaptive Icon XMLs so Android 16 uses our custom PNG icons!
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          
+          # Generate Launcher & Foreground PNGs for all DPIs
+          for dir in mipmap-mdpi:48 mipmap-hdpi:72 mipmap-xhdpi:96 mipmap-xxhdpi:144 mipmap-xxxhdpi:192; do
+            folder="${dir%%:*}"
+            size="${dir##*:}"
+            mkdir -p "android/app/src/main/res/$folder"
+            rsvg-convert -w $size -h $size www/icon.svg -o "android/app/src/main/res/$folder/ic_launcher.png"
+            rsvg-convert -w $size -h $size www/icon.svg -o "android/app/src/main/res/$folder/ic_launcher_round.png"
+            rsvg-convert -w $size -h $size www/icon.svg -o "android/app/src/main/res/$folder/ic_launcher_foreground.png"
+          done
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -56,5 +63,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AuraRec-Pro-Android16
+          name: AuraRec-Pro-Android16-v2
           path: android/app/build/outputs/apk/debug/app-debug.apk
