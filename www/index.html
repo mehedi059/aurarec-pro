@@ -107,7 +107,7 @@
 
       <div class="quick-pills">
         <div class="pill active" id="pillNoise" onclick="toggleQuickNoise()">
-          <span id="pillNoiseText">🛡️ Hard Voice Cut: চালু</span>
+          <span id="pillNoiseText">🛡️ Noise Suppression: চালু</span>
         </div>
         <div class="pill" onclick="navigateTab('settings')">
           <span id="pillFolder">📁 Music/AuraRec</span>
@@ -132,14 +132,14 @@
       <div id="recordingsList"></div>
     </div>
 
-    <!-- TAB 3: SETTINGS & HARD NEAR-FIELD ISOLATION -->
+    <!-- TAB 3: SETTINGS & NOISE CONTROL -->
     <div id="tab-settings" class="tab-content">
       <div class="card">
-        <div class="card-title" data-i18n="noiseTitle">🔇 হার্ড ভয়েস আইসোলেশন (Hard Mute Gate)</div>
+        <div class="card-title" data-i18n="noiseTitle">🔇 নয়েজ ক্যান্সেলেশন ও ভয়েস ফিল্টার</div>
         <div class="switch-row">
           <div style="padding-right:10px;">
-            <div style="font-weight:600; font-size:0.92rem;" data-i18n="proIsoLabel">Hard Near-Field Voice Isolation</div>
-            <div style="font-size:0.76rem; color:var(--muted);" data-i18n="proIsoDesc">মুখের কাছের কণ্ঠ না থাকলে টিভি, বাচ্চাদের শব্দ ও দূরের আওয়াজ ০% করে দেবে</div>
+            <div style="font-weight:600; font-size:0.92rem;" data-i18n="proIsoLabel">Android & WebRTC Noise Suppression</div>
+            <div style="font-size:0.76rem; color:var(--muted);" data-i18n="proIsoDesc">ব্যাকগ্রাউন্ড নয়েজ ও ইকো কমাবে; রেকর্ডিং শেষে চাইলে ক্লিন গেট ফিল্টারও প্রয়োগ করতে পারবেন</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="offlineNoiseCheck" checked onchange="saveSettings()">
@@ -148,18 +148,18 @@
         </div>
 
         <div class="form-group" style="margin-top:12px;">
-          <label data-i18n="gateSensLabel">ভয়েস কাট-অফ লেভেল (Strictness Level):</label>
+          <label data-i18n="gateSensLabel">ক্লিন গেট মোড (Post-Clean Gate):</label>
           <select id="gateLevelSelect" onchange="saveSettings()">
-            <option value="0.035" data-i18n="gateLow">হালকা (TV ও হালকা নয়েজ কাটবে)</option>
-            <option value="0.075" data-i18n="gateMed">মাঝারি (আশেপাশের কথা ও বাচ্চাদের শব্দ কাটবে)</option>
-            <option value="0.13" selected data-i18n="gateHigh">Ultra Strict / Hard Mute (শুধু একদম মুখের কাছের জোরালো কণ্ঠ রাখবে, বাকি সব ০% মিউট)</option>
+            <option value="0" selected data-i18n="gateOff">স্বাভাবিক ভয়েস (কথা কাটার ঝুঁকি নেই, নয়েজ সাপ্রেশন চালু)</option>
+            <option value="0.04" data-i18n="gateMed">মাঝারি গেট (নিঃশব্দ বা খুব হালকা শব্দ মিউট করবে)</option>
+            <option value="0.09" data-i18n="gateHigh">কড়া গেট (শুধু জোরালো কথা রাখবে, মাঝে মাঝে শব্দ কাটতে পারে)</option>
           </select>
         </div>
 
         <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;">
         <div>
           <div style="font-weight:600; font-size:0.88rem; margin-bottom:4px;" data-i18n="onlineCleanerTitle">🌐 অনলাইন ডিপ-নয়েজ ক্লিনার (অপশনাল)</div>
-          <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;" data-i18n="onlineCleanerDesc">রেকর্ডিং শেষে ইন্টারনেট ব্যবহার করে এআই দিয়ে আরও নিখুঁত ক্লিন করতে পারেন:</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;" data-i18n="onlineCleanerDesc">ব্রাউজার/অ্যান্ড্রয়েড ফিল্টারেও যদি বাচ্চাদের বা টিভির শব্দ থেকে যায়, তবে অনলাইন এআই দিয়ে ক্লিন করতে পারেন:</div>
           <button class="btn-action" onclick="openOnlineCleaner()" data-i18n="onlineCleanerBtn">অনলাইন AI নয়েজ রিমুভার চালু করুন</button>
         </div>
       </div>
@@ -218,9 +218,9 @@
       <div class="card" style="text-align:center; padding:24px 16px;">
         <div style="font-size:3rem; margin-bottom:8px;">🎙️</div>
         <h2 style="font-size:1.4rem; margin-bottom:4px;">AuraRec Pro</h2>
-        <p style="color:var(--primary); font-size:0.85rem; font-weight:600; margin-bottom:14px;">Version 3.0 • Android 16 Edition</p>
+        <p style="color:var(--primary); font-size:0.85rem; font-weight:600; margin-bottom:14px;">Version 4.0 • Android 16 Edition</p>
         <p style="color:var(--muted); font-size:0.86rem; line-height:1.5; margin-bottom:18px;" data-i18n="aboutDesc">
-          একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। Hard Near-Field Voice Isolation, কাস্টম স্যাম্পল রেট এবং ফোল্ডার সিলেকশন প্রযুক্তিতে তৈরি।
+          একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। কাস্টম স্যাম্পল রেট, ফোল্ডার সিলেকশন এবং নয়েজ সাপ্রেশন প্রযুক্তিতে তৈরি।
         </p>
         
         <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:left;">
@@ -257,19 +257,19 @@
     const i18n = {
       bn: {
         readyStatus: "রেকর্ডিং শুরু করতে বাটনে চাপ দিন",
-        recordingStatus: "● রেকর্ডিং চলছে (Hard Mute Active)...",
+        recordingStatus: "● রেকর্ডিং চলছে...",
         pausedStatus: "⏸️ রেকর্ডিং পজ করা আছে",
         savedRecs: "সংরক্ষিত রেকর্ডিংসমূহ",
         noRecs: "এখনো কোনো রেকর্ডিং নেই",
-        noiseTitle: "🔇 হার্ড ভয়েস আইসোলেশন (Hard Mute Gate)",
-        proIsoLabel: "Hard Near-Field Voice Isolation",
-        proIsoDesc: "মুখের কাছের কণ্ঠ না থাকলে টিভি, বাচ্চাদের শব্দ ও দূরের আওয়াজ ০% করে দেবে",
-        gateSensLabel: "ভয়েস কাট-অফ লেভেল (Strictness Level):",
-        gateLow: "হালকা (TV ও হালকা নয়েজ কাটবে)",
-        gateMed: "মাঝারি (আশেপাশের কথা ও বাচ্চাদের শব্দ কাটবে)",
-        gateHigh: "Ultra Strict / Hard Mute (শুধু মুখের কাছের জোরালো কণ্ঠ রাখবে, বাকি সব ০% মিউট)",
+        noiseTitle: "🔇 নয়েজ ক্যান্সেলেশন ও ভয়েস ফিল্টার",
+        proIsoLabel: "Android & WebRTC Noise Suppression",
+        proIsoDesc: "ব্যাকগ্রাউন্ড নয়েজ ও ইকো কমাবে; রেকর্ডিং শেষে চাইলে ক্লিন গেট ফিল্টারও প্রয়োগ করতে পারবেন",
+        gateSensLabel: "ক্লিন গেট মোড (Post-Clean Gate):",
+        gateOff: "স্বাভাবিক ভয়েস (কথা কাটার ঝুঁকি নেই, নয়েজ সাপ্রেশন চালু)",
+        gateMed: "মাঝারি গেট (খুব হালকা শব্দ মিউট করবে)",
+        gateHigh: "কড়া গেট (শুধু জোরালো কথা রাখবে, মাঝে মাঝে শব্দ কাটতে পারে)",
         onlineCleanerTitle: "🌐 অনলাইন ডিপ-নয়েজ ক্লিনার (অপশনাল)",
-        onlineCleanerDesc: "রেকর্ডিং শেষে ইন্টারনেট ব্যবহার করে এআই দিয়ে আরও নিখুঁত ক্লিন করতে পারেন:",
+        onlineCleanerDesc: "বাচ্চাদের বা টিভির শব্দ যদি থেকে যায়, তবে অনলাইন এআই দিয়ে আরও পরিষ্কার করতে পারেন:",
         onlineCleanerBtn: "অনলাইন AI নয়েজ রিমুভার চালু করুন",
         folderTitle: "📁 সেভ ফোল্ডার নির্বাচন",
         folderSelectLabel: "রেকর্ডিং কোথায় সেভ হবে তা সিলেক্ট করুন:",
@@ -280,31 +280,31 @@
         formatLabel: "অডিও ফরম্যাট (Audio Format):",
         sampleRateLabel: "স্যাম্পল রেট / হার্টজ (Sample Rate - Hz):",
         channelLabel: "অডিও আউটপুট চ্যানেল (Audio Output):",
-        aboutDesc: "একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। Hard Near-Field Voice Isolation, কাস্টম স্যাম্পল রেট এবং ফোল্ডার সিলেকশন প্রযুক্তিতে তৈরি।",
+        aboutDesc: "একটি সম্পূর্ণ অফলাইন, নিরাপদ এবং উচ্চ-ক্ষমতাসম্পন্ন অডিও রেকর্ডার অ্যাপ। কাস্টম স্যাম্পল রেট, ফোল্ডার সিলেকশন এবং নয়েজ সাপ্রেশন প্রযুক্তিতে তৈরি।",
         devHeader: "ডেভেলপার পরিচিতি (Developer Info)",
         navRecord: "রেকর্ডার",
         navFiles: "রেকর্ডিংস",
         navSettings: "সেটিংস",
         navAbout: "About",
-        pillOn: "🛡️ Hard Voice Cut: চালু",
-        pillOff: "🔇 Hard Voice Cut: বন্ধ",
+        pillOn: "🛡️ Noise Suppression: চালু",
+        pillOff: "🔇 Noise Suppression: বন্ধ",
         backToast: "অ্যাপ থেকে বের হতে আবার ব্যাক চাপুন"
       },
       en: {
         readyStatus: "Tap the button to start recording",
-        recordingStatus: "● Recording (Hard Mute Active)...",
+        recordingStatus: "● Recording in progress...",
         pausedStatus: "⏸️ Recording Paused",
         savedRecs: "Saved Recordings",
         noRecs: "No recordings yet",
-        noiseTitle: "🔇 Hard Voice Isolation (Hard Mute Gate)",
-        proIsoLabel: "Hard Near-Field Voice Isolation",
-        proIsoDesc: "Drops TV, kids crying, and distant speech to 0% when close voice stops",
-        gateSensLabel: "Voice Cut-off Level (Strictness Level):",
-        gateLow: "Light (Cuts TV & light noise)",
-        gateMed: "Medium (Cuts background chatter & kids)",
-        gateHigh: "Ultra Strict / Hard Mute (Only close loud voice passes, rest 0% muted)",
+        noiseTitle: "🔇 Noise Cancellation & Voice Filter",
+        proIsoLabel: "Android & WebRTC Noise Suppression",
+        proIsoDesc: "Reduces background noise & echo; optional gate filter available",
+        gateSensLabel: "Clean Gate Mode:",
+        gateOff: "Natural Voice (No word chopping, noise suppression active)",
+        gateMed: "Medium Gate (Mutes very quiet noise)",
+        gateHigh: "Strict Gate (Keeps loud voice only, may clip quiet words)",
         onlineCleanerTitle: "🌐 Online Deep-Noise Cleaner (Optional)",
-        onlineCleanerDesc: "Use internet AI tools to polish heavy noise after recording:",
+        onlineCleanerDesc: "Use internet AI tools if kids or TV voices remain:",
         onlineCleanerBtn: "Open Online AI Noise Remover",
         folderTitle: "📁 Save Folder Selection",
         folderSelectLabel: "Choose where recordings will be saved:",
@@ -315,14 +315,14 @@
         formatLabel: "Audio Format:",
         sampleRateLabel: "Sample Rate (Hz):",
         channelLabel: "Audio Output Channel:",
-        aboutDesc: "A completely offline, secure, and high-performance audio recorder app built with Hard Near-Field Voice Isolation, custom sample rates, and folder selection.",
+        aboutDesc: "A completely offline, secure, and high-performance audio recorder app built with custom sample rates, folder selection, and noise suppression.",
         devHeader: "Developer Information",
         navRecord: "Recorder",
         navFiles: "Recordings",
         navSettings: "Settings",
         navAbout: "About",
-        pillOn: "🛡️ Hard Voice Cut: ON",
-        pillOff: "🔇 Hard Voice Cut: OFF",
+        pillOn: "🛡️ Noise Suppression: ON",
+        pillOff: "🔇 Noise Suppression: OFF",
         backToast: "Press back again to exit app"
       }
     };
@@ -338,21 +338,21 @@
       sampleRate: 48000,
       channels: 1,
       offlineNoise: true,
-      gateThreshold: 0.13
+      gateThreshold: 0
     };
 
     let recordings = JSON.parse(localStorage.getItem('aurarec_files')) || [];
     let isRecording = false;
     let isPaused = false;
-    let audioCtx, mediaStream, sourceNode, processorNode, analyserNode;
-    let recordedBuffers = [];
+    let mediaRecorder, mediaStream, audioCtx, analyserNode, sourceNode;
+    let recordedChunks = [];
     let timerInterval, startTime, elapsedPause = 0;
     let animationId;
 
     function setupBackNavigation() {
       history.replaceState({ tab: 'record' }, '');
 
-      window.addEventListener('popstate', (e) => {
+      window.addEventListener('popstate', () => {
         if (currentTab !== 'record') {
           switchTabUI('record');
           history.pushState({ tab: 'record' }, '');
@@ -427,7 +427,7 @@
       document.getElementById('sampleRateSelect').value = settings.sampleRate;
       document.getElementById('channelSelect').value = settings.channels;
       document.getElementById('offlineNoiseCheck').checked = settings.offlineNoise;
-      document.getElementById('gateLevelSelect').value = settings.gateThreshold || 0.13;
+      document.getElementById('gateLevelSelect').value = settings.gateThreshold || 0;
       applyLanguage();
       drawIdleWave();
       setupBackNavigation();
@@ -495,7 +495,7 @@
       }
     }
 
-    // Hard Near-Field Voice Isolation Engine (Zero-Floor Hard Mute Gate)
+    // Reliable MediaRecorder capture with native Android/WebRTC noiseSuppression + echoCancellation
     async function toggleRecord() {
       const dict = i18n[settings.lang];
       if (!isRecording) {
@@ -504,88 +504,52 @@
             audio: {
               channelCount: settings.channels,
               sampleRate: settings.sampleRate,
-              echoCancellation: true,
-              noiseSuppression: true,
-              autoGainControl: false
+              echoCancellation: settings.offlineNoise,
+              noiseSuppression: settings.offlineNoise,
+              autoGainControl: settings.offlineNoise
             }
           };
+
           mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: settings.sampleRate });
+
+          // Visualizer via AudioContext (does not alter or block MediaRecorder audio)
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           sourceNode = audioCtx.createMediaStreamSource(mediaStream);
-
-          let lastNode = sourceNode;
-
-          if (settings.offlineNoise) {
-            // High-pass at 180Hz to strip TV bass, room boom, fan & kids' low-mid cries
-            const highPass = audioCtx.createBiquadFilter();
-            highPass.type = 'highpass';
-            highPass.frequency.value = 180;
-
-            // Low-pass at 4200Hz to strip high-pitched TV dialogue & child screams
-            const lowPass = audioCtx.createBiquadFilter();
-            lowPass.type = 'lowpass';
-            lowPass.frequency.value = 4200;
-
-            lastNode.connect(highPass);
-            highPass.connect(lowPass);
-            lastNode = lowPass;
-          }
-
           analyserNode = audioCtx.createAnalyser();
           analyserNode.fftSize = 256;
-          lastNode.connect(analyserNode);
+          sourceNode.connect(analyserNode);
 
-          processorNode = audioCtx.createScriptProcessor(2048, settings.channels, settings.channels);
-          recordedBuffers = [];
+          recordedChunks = [];
+          const options = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+            ? { mimeType: 'audio/webm;codecs=opus' }
+            : undefined;
 
-          // Hard Envelope Gate with Hold-time (prevents syllable clipping during close speech)
-          let gateOpen = false;
-          let holdCounter = 0;
-          const holdFrames = 6; // ~85ms hold so natural speech words don't chop mid-word
-          const threshold = settings.gateThreshold || 0.13;
+          mediaRecorder = options ? new MediaRecorder(mediaStream, options) : new MediaRecorder(mediaStream);
 
-          processorNode.onaudioprocess = (e) => {
-            if (!isRecording || isPaused) return;
-            const channelData = e.inputBuffer.getChannelData(0);
-            const bufferCopy = new Float32Array(channelData.length);
-
-            if (settings.offlineNoise) {
-              // Peak + RMS combined loudness check (catches close spoken syllables accurately)
-              let sumSquares = 0;
-              let peak = 0;
-              for (let i = 0; i < channelData.length; i++) {
-                const absVal = Math.abs(channelData[i]);
-                if (absVal > peak) peak = absVal;
-                sumSquares += channelData[i] * channelData[i];
-              }
-              const rms = Math.sqrt(sumSquares / channelData.length);
-              const combinedLevel = (rms * 0.65) + (peak * 0.35);
-
-              if (combinedLevel >= threshold) {
-                gateOpen = true;
-                holdCounter = holdFrames;
-              } else if (holdCounter > 0) {
-                holdCounter--;
-              } else {
-                gateOpen = false;
-              }
-
-              if (gateOpen) {
-                bufferCopy.set(channelData);
-              } else {
-                // Hard zero-out: TV, kids, and background voices become 0.0 (completely silent)
-                bufferCopy.fill(0);
-              }
-            } else {
-              bufferCopy.set(channelData);
+          mediaRecorder.ondataavailable = (event) => {
+            if (event.data && event.data.size > 0) {
+              recordedChunks.push(event.data);
             }
-
-            recordedBuffers.push(bufferCopy);
           };
 
-          lastNode.connect(processorNode);
-          processorNode.connect(audioCtx.destination);
+          mediaRecorder.onstop = async () => {
+            const rawBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            let finalBlob = rawBlob;
 
+            // Optional post-recording gate only if user explicitly selects a non-zero gate level
+            const gateVal = parseFloat(settings.gateThreshold || 0);
+            if (settings.offlineNoise && gateVal > 0) {
+              try {
+                finalBlob = await applyOptionalGateToBlob(rawBlob, gateVal);
+              } catch (e) {
+                finalBlob = rawBlob;
+              }
+            }
+
+            await finalizeSavedRecording(finalBlob, dict);
+          };
+
+          mediaRecorder.start(250);
           isRecording = true;
           isPaused = false;
           startTime = Date.now();
@@ -594,7 +558,7 @@
           document.getElementById('recordIcon').style.borderRadius = '6px';
           document.getElementById('btnPause').disabled = false;
           document.getElementById('btnStop').disabled = false;
-          document.getElementById('statusText').innerText = settings.offlineNoise ? dict.recordingStatus : (settings.lang === 'bn' ? '● রেকর্ডিং চলছে...' : '● Recording...');
+          document.getElementById('statusText').innerText = dict.recordingStatus;
           document.getElementById('statusText').classList.add('recording');
 
           startTimer();
@@ -607,43 +571,84 @@
       }
     }
 
-    function togglePause() {
-      if (!isRecording) return;
-      const dict = i18n[settings.lang];
-      isPaused = !isPaused;
-      if (isPaused) {
-        elapsedPause += Date.now() - startTime;
-        document.getElementById('btnPause').innerText = '▶️';
-        document.getElementById('statusText').innerText = dict.pausedStatus;
-        document.getElementById('statusText').classList.remove('recording');
-      } else {
-        startTime = Date.now();
-        document.getElementById('btnPause').innerText = '⏸️';
-        document.getElementById('statusText').innerText = dict.recordingStatus;
-        document.getElementById('statusText').classList.add('recording');
+    async function applyOptionalGateToBlob(blob, threshold) {
+      const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const arrayBuf = await blob.arrayBuffer();
+      const audioBuf = await decodeCtx.decodeAudioData(arrayBuf);
+      const numChannels = audioBuf.numberOfChannels;
+      const sampleRate = audioBuf.sampleRate;
+      const length = audioBuf.length;
+      const winSize = 1024;
+
+      const outChannels = [];
+      for (let c = 0; c < numChannels; c++) {
+        const input = audioBuf.getChannelData(c);
+        const output = new Float32Array(length);
+        for (let start = 0; start < length; start += winSize) {
+          const end = Math.min(start + winSize, length);
+          let sumSq = 0;
+          for (let i = start; i < end; i++) {
+            sumSq += input[i] * input[i];
+          }
+          const rms = Math.sqrt(sumSq / (end - start));
+          const gain = rms >= threshold ? 1.0 : 0.0;
+          for (let i = start; i < end; i++) {
+            output[i] = input[i] * gain;
+          }
+        }
+        outChannels.push(output);
       }
+
+      if (decodeCtx.close) await decodeCtx.close();
+      return encodeMultiChannelWAV(outChannels, sampleRate, numChannels);
     }
 
-    async function stopRecording() {
-      if (!isRecording) return;
-      const dict = i18n[settings.lang];
-      isRecording = false;
-      clearInterval(timerInterval);
-      cancelAnimationFrame(animationId);
+    function encodeMultiChannelWAV(channels, sampleRate, numChannels) {
+      const frameCount = channels[0].length;
+      const bytesPerSample = 2;
+      const blockAlign = numChannels * bytesPerSample;
+      const dataSize = frameCount * blockAlign;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
 
-      mediaStream.getTracks().forEach(track => track.stop());
-      processorNode.disconnect();
-      sourceNode.disconnect();
+      const writeString = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
 
-      const wavBlob = encodeWAV(recordedBuffers, settings.sampleRate, settings.channels);
-      const ext = settings.format;
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * blockAlign, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, 16, true);
+      writeString(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      let offset = 44;
+      for (let i = 0; i < frameCount; i++) {
+        for (let c = 0; c < numChannels; c++) {
+          let s = Math.max(-1, Math.min(1, channels[c][i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+      }
+      return new Blob([view], { type: 'audio/wav' });
+    }
+
+    async function finalizeSavedRecording(blob, dict) {
+      const ext = (parseFloat(settings.gateThreshold || 0) > 0) ? 'wav' : settings.format;
       const now = new Date();
       const fileName = `AuraRec_${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}.${ext}`;
       const activeFolder = settings.folder === 'custom' ? (settings.customFolder || 'Music/AuraRec') : settings.folder;
 
       try {
         if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
-          const base64Data = await blobToBase64(wavBlob);
+          const base64Data = await blobToBase64(blob);
           await window.Capacitor.Plugins.Filesystem.writeFile({
             path: `${activeFolder}/${fileName}`,
             data: base64Data,
@@ -653,18 +658,18 @@
         }
       } catch (e) {}
 
-      const audioUrl = URL.createObjectURL(wavBlob);
+      const audioUrl = URL.createObjectURL(blob);
       const durationText = document.getElementById('timerDisplay').innerText;
       recordings.unshift({
         id: Date.now(),
         name: fileName,
         folder: activeFolder,
         duration: durationText,
-        size: (wavBlob.size / 1024).toFixed(1) + ' KB',
-        meta: `${settings.sampleRate}Hz • ${settings.channels === 1 ? 'Mono' : 'Stereo'} • ${settings.offlineNoise ? 'Hard Cut' : 'Raw'}`,
+        size: (blob.size / 1024).toFixed(1) + ' KB',
+        meta: `${settings.sampleRate}Hz • ${settings.channels === 1 ? 'Mono' : 'Stereo'} • ${settings.offlineNoise ? 'NS On' : 'Raw'}`,
         url: audioUrl
       });
-      
+
       const metaOnly = recordings.map(({url, ...rest}) => rest);
       localStorage.setItem('aurarec_files', JSON.stringify(metaOnly));
 
@@ -681,45 +686,42 @@
       navigateTab('files');
     }
 
-    function encodeWAV(buffers, sampleRate, numChannels) {
-      let totalLength = buffers.reduce((acc, b) => acc + b.length, 0);
-      let merged = new Float32Array(totalLength);
-      let offset = 0;
-      for (let b of buffers) {
-        merged.set(b, offset);
-        offset += b.length;
+    function togglePause() {
+      if (!isRecording || !mediaRecorder) return;
+      const dict = i18n[settings.lang];
+      if (!isPaused && mediaRecorder.state === 'recording') {
+        mediaRecorder.pause();
+        isPaused = true;
+        elapsedPause += Date.now() - startTime;
+        document.getElementById('btnPause').innerText = '▶️';
+        document.getElementById('statusText').innerText = dict.pausedStatus;
+        document.getElementById('statusText').classList.remove('recording');
+      } else if (isPaused && mediaRecorder.state === 'paused') {
+        mediaRecorder.resume();
+        isPaused = false;
+        startTime = Date.now();
+        document.getElementById('btnPause').innerText = '⏸️';
+        document.getElementById('statusText').innerText = dict.recordingStatus;
+        document.getElementById('statusText').classList.add('recording');
       }
+    }
 
-      const buffer = new ArrayBuffer(44 + merged.length * 2);
-      const view = new DataView(buffer);
+    function stopRecording() {
+      if (!isRecording) return;
+      isRecording = false;
+      isPaused = false;
+      clearInterval(timerInterval);
+      cancelAnimationFrame(animationId);
 
-      const writeString = (view, offset, string) => {
-        for (let i = 0; i < string.length; i++) {
-          view.setUint8(offset + i, string.charCodeAt(i));
-        }
-      };
-
-      writeString(view, 0, 'RIFF');
-      view.setUint32(4, 36 + merged.length * 2, true);
-      writeString(view, 8, 'WAVE');
-      writeString(view, 12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, numChannels, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * numChannels * 2, true);
-      view.setUint16(32, numChannels * 2, true);
-      view.setUint16(34, 16, true);
-      writeString(view, 36, 'data');
-      view.setUint32(40, merged.length * 2, true);
-
-      let index = 44;
-      for (let i = 0; i < merged.length; i++) {
-        let s = Math.max(-1, Math.min(1, merged[i]));
-        view.setInt16(index, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-        index += 2;
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
       }
-      return new Blob([view], { type: 'audio/wav' });
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+      }
+      if (audioCtx && audioCtx.close) {
+        audioCtx.close().catch(() => {});
+      }
     }
 
     function blobToBase64(blob) {
