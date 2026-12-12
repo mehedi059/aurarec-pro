@@ -1,13 +1,14 @@
 {
   "name": "aurarec-pro",
-  "version": "1.0.0",
-  "description": "Advanced Offline Audio Recorder with Noise Cancellation",
+  "version": "2.0.0",
+  "description": "Advanced Offline Audio Recorder with Near-Field Voice Isolation",
   "main": "www/index.html",
   "scripts": {
     "build": "echo 'Building web assets...'"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
     "@capacitor/core": "^6.1.2",
     "@capacitor/filesystem": "^6.0.1",
     "@capacitor/share": "^6.0.1"
